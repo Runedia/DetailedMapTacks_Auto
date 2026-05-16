@@ -1,0 +1,22 @@
+[h1]Detailed Map Tacks (Auto-Pin)[/h1]
+An automated fork of the popular [b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2428969051]Detailed Map Tacks[/url][/b] mod by [i]wltk, DeepLogic, JamieNyanchi[/i].
+
+This version places district and wonder map tacks for you — the moment a city begins construction, a labeled icon appears on the target tile. Pins update themselves through completion, cancellation, territory loss, and recapture. Manually placed pins are never touched.
+
+[h1]Features[/h1]
+[list]
+[*][b]Automatic district & wonder pins[/b] — As soon as a district or wonder enters the production queue, a pin is placed on its target plot. Wonder pins use the wonder's own icon (Pyramids, Colosseum, etc.), not a generic marker.
+[*][b]Manual pins fully preserved[/b] — Pins you place yourself are never overwritten and never auto-deleted. They remain freely editable through the normal map-pin popup.
+[*][b]Edit popup only for manual pins[/b] — Auto-generated district/wonder pins skip the edit popup. Adding a new pin and editing your own pins work exactly like the base game.
+[*][b]Full yield calculation preserved[/b] — Every adjacency-bonus and yield-preview feature from the original Detailed Map Tacks is intact.
+[*][b]Always in sync[/b] — Pins react to production changes, district placement, building completion, and end of turn. Cancellation, city capture, and city loss are all handled automatically.
+[/list]
+
+[h1]Hotkeys[/h1]
+[list]
+[*][b]Shift + A[/b] — Add a manual pin at the cursor
+[*][b]Shift + S[/b] — Toggle map pin visibility
+[/list]
+
+[h1]Credits[/h1]
+All core calculation and UI work was authored by [b]wltk[/b], [b]DeepLogic[/b], and [b]JamieNyanchi[/b], creators of the original Detailed Map Tacks. The Auto-Pin variant only adds the automatic placement and lifecycle layer on top of their work — full credit for the rest belongs to them.
