@@ -1,0 +1,19 @@
+# Civilization VI ModBuddy / Visual Studio user state
+*.civ6suo
+*.suo
+*.user
+
+# Build output
+[Bb]in/
+[Oo]bj/
+[Bb]uild/
+
+# Generated .modinfo (ModBuddy emits this on build)
+DetailedMapTacks_Auto/*.modinfo
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.vs/
+.vscode/
+.idea/

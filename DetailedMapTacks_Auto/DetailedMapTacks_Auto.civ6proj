@@ -1,0 +1,122 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Default" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Default</Configuration>
+    <Name>Detailed Map Tacks (Auto-Pin)</Name>
+    <Guid>9764b939-687c-45cb-8092-26563cb0dae2</Guid>
+    <ProjectGuid>0d406168-d7a5-4595-af1a-a19b0b737df8</ProjectGuid>
+    <ModVersion>1</ModVersion>
+    <Teaser>Auto-places map tacks for districts/wonders and calculates yields.</Teaser>
+    <Description>An automated version of the popular 'Detailed Map Tacks' mod. Auto-places district/wonder map tacks the moment construction starts (and across cancellation, territory loss, and recapture). Manually placed pins are preserved and remain freely editable; only auto-generated district/wonder pins suppress the edit popup. Use Shift+A to add a manual pin at the cursor and Shift+S to toggle pin visibility. All adjacency bonus calculations from the original mod are fully supported.</Description>
+    <Authors>Runedia, (Original: wltk, DeepLogic, JamieNyanchi)</Authors>
+    <SpecialThanks>All core calculation and UI credits go to the original authors: wltk, DeepLogic, JamieNyanchi.</SpecialThanks>
+    <AffectsSavedGames>false</AffectsSavedGames>
+    <SupportsSinglePlayer>true</SupportsSinglePlayer>
+    <SupportsMultiplayer>true</SupportsMultiplayer>
+    <SupportsHotSeat>true</SupportsHotSeat>
+    <CompatibleVersions>1.2,2.0</CompatibleVersions>
+    <AssemblyName>DetailedMapTacks_Auto</AssemblyName>
+    <RootNamespace>DetailedMapTacks_Auto</RootNamespace>
+    <Homepage>https://github.com/Runedia/DetailedMapTacks_Auto</Homepage>
+    <ModProperties>
+      <CustomProperties xmlns="" />
+    </ModProperties>
+    <FrontEndActionData><![CDATA[<FrontEndActions>
+  <UpdateDatabase id="dmt_settings">
+    <File>config/dmt_config.xml</File>
+  </UpdateDatabase>
+</FrontEndActions>]]></FrontEndActionData>
+    <InGameActionData><![CDATA[<InGameActions>
+  <AddUserInterfaces id="dmt_yieldcalculator">
+    <Properties>
+      <Context>InGame</Context>
+    </Properties>
+    <File>ui/dmt_yieldcalculator.xml</File>
+  </AddUserInterfaces>
+  <ReplaceUIScript id="mappinmanager">
+    <Properties>
+      <LoadOrder>12345</LoadOrder>
+      <LuaContext>MapPinManager</LuaContext>
+      <LuaReplace>ui/mappinmanager_dmt.lua</LuaReplace>
+    </Properties>
+  </ReplaceUIScript>
+  <ReplaceUIScript id="mappinpopup">
+    <Properties>
+      <LoadOrder>12345</LoadOrder>
+      <LuaContext>MapPinPopup</LuaContext>
+      <LuaReplace>ui/mappinpopup_dmt.lua</LuaReplace>
+    </Properties>
+  </ReplaceUIScript>
+  <UpdateText id="dmt_text">
+    <File Priority="1">text/en_us/dmt_text.xml</File>
+    <File>text/dmt_translations_text.xml</File>
+  </UpdateText>
+  <ImportFiles id="dmt_files">
+    <Properties>
+      <LoadOrder>12345</LoadOrder>
+    </Properties>
+    <File>ui/dmt_mappinsubjectmanager.lua</File>
+    <File>ui/dmt_modifiercalculator.lua</File>
+    <File>ui/dmt_modifierrequirementchecker.lua</File>
+    <File>ui/dmt_pin_classifier.lua</File>
+    <File>ui/dmt_serialize.lua</File>
+    <File>ui/dmt_yieldcalculator.lua</File>
+    <File>ui/dmt_yieldcalculator.xml</File>
+    <File>ui/mappinmanager_dmt.lua</File>
+    <File>ui/mappinmanager.xml</File>
+    <File>ui/mappinpopup_dmt.lua</File>
+  </ImportFiles>
+</InGameActions>]]></InGameActionData>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Default' ">
+    <OutputPath>.</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="config\dmt_config.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="text\dmt_translations_text.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="text\en_us\dmt_text.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="ui\dmt_mappinsubjectmanager.lua">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="ui\dmt_modifiercalculator.lua">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="ui\dmt_modifierrequirementchecker.lua">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="ui\dmt_pin_classifier.lua">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="ui\dmt_serialize.lua">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="ui\dmt_yieldcalculator.lua">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="ui\dmt_yieldcalculator.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="ui\mappinmanager.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="ui\mappinmanager_dmt.lua">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="ui\mappinpopup_dmt.lua">
+      <SubType>Content</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="config" />
+    <Folder Include="text\en_us" />
+    <Folder Include="ui" />
+    <Folder Include="text" />
+  </ItemGroup>
+  <Import Project="$(MSBuildLocalExtensionPath)Civ6.targets" />
+</Project>
